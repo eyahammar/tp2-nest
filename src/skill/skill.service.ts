@@ -1,26 +1,35 @@
-import { Injectable } from '@nestjs/common';
-import { CreateSkillDto } from './dto/create-skill.dto';
-import { UpdateSkillDto } from './dto/update-skill.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { SkillEntity } from './entities/skill.entity';
 
 @Injectable()
 export class SkillService {
-  create(createSkillDto: CreateSkillDto) {
-    return 'This action adds a new skill';
+  constructor(@InjectRepository(SkillEntity) private repo: Repository<SkillEntity>) {}
+
+  create(data: Partial<SkillEntity>) {
+    const s = this.repo.create(data);
+    return this.repo.save(s);
   }
 
   findAll() {
-    return `This action returns all skill`;
+    return this.repo.find();
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} skill`;
+  findOne(id: string) {
+    return this.repo.findOne({ where: { id } });
   }
 
-  update(id: number, updateSkillDto: UpdateSkillDto) {
-    return `This action updates a #${id} skill`;
+  async update(id: string, data: Partial<SkillEntity>) {
+    const s = await this.findOne(id);
+    if (!s) throw new NotFoundException('Skill not found');
+    Object.assign(s, data);
+    return this.repo.save(s);
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} skill`;
+  async remove(id: string) {
+    const s = await this.findOne(id);
+    if (!s) throw new NotFoundException('Skill not found');
+    return this.repo.remove(s);
   }
 }

@@ -1,26 +1,40 @@
-import { Injectable } from '@nestjs/common';
-import { CreateCvDto } from './dto/create-cv.dto';
-import { UpdateCvDto } from './dto/update-cv.dto';
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { SkillService } from '../skill/skill.service';
+import { UserService } from '../user/user.service';
+import { CvEntity } from './entities/cv.entity';
 
 @Injectable()
 export class CvService {
-  create(createCvDto: CreateCvDto) {
-    return 'This action adds a new cv';
+  constructor(
+    @InjectRepository(CvEntity) private repo: Repository<CvEntity>,
+  ) {}
+
+  async create(data: Partial<CvEntity>) {
+    const cv = this.repo.create(data);
+    return this.repo.save(cv );
   }
 
   findAll() {
-    return `This action returns all cv`;
+    return this.repo.find({ relations: ['skills', 'user'] });
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} cv`;
+  findOne(id: string) {
+    //el cv chyjib maah el skills eli teb3inou wel user mt3ou kemlin
+    return this.repo.findOne({ where: { id }, relations: ['skills', 'user'] });
   }
 
-  update(id: number, updateCvDto: UpdateCvDto) {
-    return `This action updates a #${id} cv`;
+  async update(id: string, data: Partial<CvEntity>) {
+    const existing = await this.findOne(id);
+    if (!existing) throw new NotFoundException('Cv not found');
+    Object.assign(existing, data);
+    return this.repo.save(existing); 
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} cv`;
+  async remove(id: string) {
+    const existing = await this.findOne(id);
+    if (!existing) throw new NotFoundException('Cv not found');
+    return this.repo.remove(existing);
   }
 }

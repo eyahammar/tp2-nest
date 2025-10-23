@@ -1,34 +1,38 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, Req, UnauthorizedException, NotFoundException } from '@nestjs/common';
 import { CvService } from './cv.service';
-import { CreateCvDto } from './dto/create-cv.dto';
-import { UpdateCvDto } from './dto/update-cv.dto';
+import { CvEntity } from './entities/cv.entity';
 
-@Controller('cv')
+
+@Controller('cvs')
 export class CvController {
-  constructor(private readonly cvService: CvService) {}
+  constructor(private readonly svc: CvService) {}
 
   @Post()
-  create(@Body() createCvDto: CreateCvDto) {
-    return this.cvService.create(createCvDto);
+  async create(@Body() data: Partial<CvEntity>) {
+    return this.svc.create(data);
   }
 
   @Get()
   findAll() {
-    return this.cvService.findAll();
+    return this.svc.findAll();
   }
 
   @Get(':id')
   findOne(@Param('id') id: string) {
-    return this.cvService.findOne(+id);
+    return this.svc.findOne(id);
   }
 
-  @Patch(':id')
-  update(@Param('id') id: string, @Body() updateCvDto: UpdateCvDto) {
-    return this.cvService.update(+id, updateCvDto);
+  @Put(':id')
+  async update(@Param('id') id: string, @Body() data: Partial<CvEntity>) {
+    const cv = await this.svc.findOne(id);
+    if (!cv) throw new NotFoundException('Cv non trouvé');
+    return this.svc.update(id, data);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.cvService.remove(+id);
+  async remove(@Param('id') id: string) {
+    const cv = await this.svc.findOne(id);
+    if (!cv) throw new NotFoundException('Cv non trouvé');
+    return this.svc.remove(id);
   }
 }
