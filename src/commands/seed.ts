@@ -35,8 +35,8 @@ async function bootstrap() {
       cin: String(randNumber({ min: 10000000, max: 99999999 })),
       job: randJobTitle(),
       path: 'uploads/test.pdf',
-      user,
-      skills: skills.slice(0, 2),
+      userId: user.id,
+      skillsIds: skills.slice(0, 2).map(s => s.id),
     });
 
     console.log(` Created CV for ${user.username}`);

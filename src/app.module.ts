@@ -16,7 +16,7 @@ import { SkillModule } from './skill/skill.module';
     port: 3306,
     username: 'root',
     password: '',
-    database: 'project_db',
+    database: 'tp2',
     entities: [__dirname + '/**/*.entity{.ts,.js}'],
     synchronize: true, // leave only in dev
   }),

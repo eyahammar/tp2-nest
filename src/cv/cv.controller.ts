@@ -1,6 +1,7 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Req, UnauthorizedException, NotFoundException } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Post, Put, NotFoundException, Patch } from '@nestjs/common';
 import { CvService } from './cv.service';
-import { CvEntity } from './entities/cv.entity';
+import { CreateCvDto } from './create-cv.dto';
+import { UpdateCvDto } from './update-cv.dto';
 
 
 @Controller('cvs')
@@ -8,8 +9,8 @@ export class CvController {
   constructor(private readonly svc: CvService) {}
 
   @Post()
-  async create(@Body() data: Partial<CvEntity>) {
-    return this.svc.create(data);
+  async create(@Body() createCvDto: CreateCvDto) {
+    return this.svc.create(createCvDto);
   }
 
   @Get()
@@ -22,11 +23,11 @@ export class CvController {
     return this.svc.findOne(id);
   }
 
-  @Put(':id')
-  async update(@Param('id') id: string, @Body() data: Partial<CvEntity>) {
+  @Patch(':id')
+  async update(@Param('id') id: string, @Body() updateCvDto: UpdateCvDto) {
     const cv = await this.svc.findOne(id);
     if (!cv) throw new NotFoundException('Cv non trouvé');
-    return this.svc.update(id, data);
+    return this.svc.update(id, updateCvDto);
   }
 
   @Delete(':id')

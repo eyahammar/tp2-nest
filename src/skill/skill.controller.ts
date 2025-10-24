@@ -1,15 +1,17 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { SkillService } from './skill.service';
-import { SkillEntity } from './entities/skill.entity';
+import { CreateSkillDto } from './create-skill.dto';
+import { UpdateSkillDto } from './update-skill.dto';
 
 @Controller('skill')
 export class SkillController {
   constructor(private readonly skillService: SkillService) {}
 
   @Post()
-  create(@Body() skill: Partial<SkillEntity>) {
-    return this.skillService.create(skill);
+  create(@Body() createSkillDto: CreateSkillDto) {
+    return this.skillService.create(createSkillDto);
   }
+  
 
   @Get()
   findAll() {
@@ -22,8 +24,8 @@ export class SkillController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() skill: Partial<SkillEntity>) {
-    return this.skillService.update(id, skill);
+  update(@Param('id') id: string, @Body() updateSkillDto: UpdateSkillDto) {
+    return this.skillService.update(id, updateSkillDto);
   }
 
   @Delete(':id')
