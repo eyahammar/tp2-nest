@@ -26,7 +26,7 @@ export class CvEntity {
   @Column({ nullable: true })
   path?: string;
 
-  @ManyToOne(() => UserEntity, (user) => user.cvs, { nullable: true, onDelete: 'SET NULL' })
+  @ManyToOne(() => UserEntity, (user) => user.cvs, { nullable: true })
   user?: UserEntity;
 
   @ManyToMany(() => SkillEntity, (skill) => skill.cvs, { cascade: true })
