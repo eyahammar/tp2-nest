@@ -1,8 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { SkillService } from '../skill/skill.service';
-import { UserService } from '../user/user.service';
 import { CvEntity } from './entities/cv.entity';
 
 @Injectable()

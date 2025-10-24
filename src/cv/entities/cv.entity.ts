@@ -1,5 +1,5 @@
-import { SkillEntity } from 'src/skill/entities/skill.entity';
-import { UserEntity } from 'src/user/entities/user.entity';
+import { SkillEntity } from '../../skill/entities/skill.entity';
+import { UserEntity } from '../../user/entities/user.entity';
 import { Column, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 

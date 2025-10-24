@@ -1,4 +1,4 @@
-import { CvEntity } from 'src/cv/entities/cv.entity';
+import { CvEntity } from '../../cv/entities/cv.entity';
 import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity('skills')
